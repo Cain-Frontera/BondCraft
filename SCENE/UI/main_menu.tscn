@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://d4ilvxyx8kydj"]
+
+[ext_resource type="Script" uid="uid://ba0h53kbkusjf" path="res://SCRIPT/UI/main_menu.gd" id="1_egqxi"]
+[ext_resource type="Texture2D" uid="uid://co7bbay1ls0ic" path="res://ASSETS/misc/Bluebg.png" id="1_iqgxm"]
+[ext_resource type="FontFile" uid="uid://8gp0mxhiuulp" path="res://ASSETS/Sprout Lands - UI Pack - Basic pack/Sprout Lands - UI Pack - Basic pack/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_1mddk"]
+[ext_resource type="PackedScene" uid="uid://dxu50m2knbg22" path="res://SCENE/Atoms/nitrogen.tscn" id="4_1mddk"]
+[ext_resource type="PackedScene" uid="uid://dfaq1d10gjk5h" path="res://SCENE/Atoms/oxygen.tscn" id="5_egqxi"]
+[ext_resource type="PackedScene" uid="uid://c0c15qd34k0ee" path="res://SCENE/Atoms/carbon.tscn" id="5_v2j72"]
+[ext_resource type="Theme" uid="uid://dmtgf71fbxxms" path="res://Theme/Base.tres" id="6_i1vm5"]
+[ext_resource type="FontFile" uid="uid://m0chggixd3o3" path="res://ASSETS/Font/daydream_3/Daydream DEMO.otf" id="7_egqxi"]
+
+[sub_resource type="Curve" id="Curve_egqxi"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0.02352941, -0.04150939), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_aj1k0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.5320755), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_egqxi"]
+offsets = PackedFloat32Array(0, 0.2989865, 0.5523649, 1)
+colors = PackedColorArray(1, 0, 0, 1, 0.14117648, 1, 0.047058824, 1, 0, 1, 1, 1, 1, 1, 1, 1)
+
+[node name="MainMenu" type="Node2D" unique_id=491422861]
+script = ExtResource("1_egqxi")
+
+[node name="Box" type="Node2D" parent="." unique_id=1631640006]
+z_index = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=909462804]
+modulate = Color(0.012177095, 4.7529116e-07, 0.1692991, 1)
+z_index = -20
+position = Vector2(320, 180)
+texture = ExtResource("1_iqgxm")
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="." unique_id=474179516]
+offset_left = 96.0
+offset_top = 56.0
+offset_right = 544.0
+offset_bottom = 128.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_1mddk")
+theme_override_font_sizes/font_size = 64
+text = "B        D    R A F T"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Sprites" type="Node2D" parent="." unique_id=63670735]
+z_index = 1
+
+[node name="Oxygen" parent="Sprites" unique_id=203084115 instance=ExtResource("5_egqxi")]
+position = Vector2(168, 88)
+scale = Vector2(1.5, 1.5)
+valence_electrons = 6
+
+[node name="Nitrogen" parent="Sprites" unique_id=551722501 instance=ExtResource("4_1mddk")]
+position = Vector2(224, 88)
+scale = Vector2(1.5, 1.5)
+valence_electrons = 5
+
+[node name="Carbon" parent="Sprites" unique_id=351063061 instance=ExtResource("5_v2j72")]
+position = Vector2(320, 88)
+scale = Vector2(1.5, 1.5)
+valence_electrons = 4
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1073912455]
+position = Vector2(321, 181)
+amount = 100
+emission_shape = 3
+emission_rect_extents = Vector2(320, 180)
+gravity = Vector2(0, 0)
+orbit_velocity_min = 0.01
+orbit_velocity_max = 0.2
+orbit_velocity_curve = SubResource("Curve_egqxi")
+scale_amount_min = 0.5
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_aj1k0")
+color_ramp = SubResource("Gradient_egqxi")
+metadata/_edit_lock_ = true
+
+[node name="UIMainMenu" type="CanvasLayer" parent="." unique_id=1540466663]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UIMainMenu" unique_id=2099518772]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -76.0
+offset_top = 22.0
+offset_right = 76.0
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("6_i1vm5")
+
+[node name="Play" type="Button" parent="UIMainMenu/VBoxContainer" unique_id=1015120865]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_egqxi")
+text = "Play"
+
+[node name="Quit" type="Button" parent="UIMainMenu/VBoxContainer" unique_id=14334]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_egqxi")
+text = "Quit"
+
+[node name="ResetSaveButton" type="Button" parent="UIMainMenu/VBoxContainer" unique_id=1149225347]
+layout_mode = 2
+theme = ExtResource("6_i1vm5")
+theme_override_fonts/font = ExtResource("7_egqxi")
+text = "Reset Save"
+
+[node name="ResetPanel" type="Panel" parent="UIMainMenu" unique_id=693586154]
+visible = false
+offset_left = 256.0
+offset_top = 192.0
+offset_right = 376.0
+offset_bottom = 256.0
+theme = ExtResource("6_i1vm5")
+
+[node name="MarginContainer" type="MarginContainer" parent="UIMainMenu/ResetPanel" unique_id=1161061457]
+layout_mode = 0
+offset_right = 125.0
+offset_bottom = 61.0
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 7
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UIMainMenu/ResetPanel/MarginContainer" unique_id=597268142]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UIMainMenu/ResetPanel/MarginContainer/VBoxContainer2" unique_id=296018058]
+layout_mode = 2
+text = "RESET SAVE?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UIMainMenu/ResetPanel/MarginContainer/VBoxContainer2" unique_id=1374297451]
+layout_mode = 2
+alignment = 1
+
+[node name="Yes" type="Button" parent="UIMainMenu/ResetPanel/MarginContainer/VBoxContainer2/HBoxContainer" unique_id=1350628396]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "Yes"
+
+[node name="No" type="Button" parent="UIMainMenu/ResetPanel/MarginContainer/VBoxContainer2/HBoxContainer" unique_id=2024220390]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "No"
+
+[node name="AcivateAdmin" type="Button" parent="." unique_id=135555933]
+custom_minimum_size = Vector2(50, 50)
+offset_right = 50.0
+offset_bottom = 50.0
+flat = true
+
+[connection signal="pressed" from="UIMainMenu/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="UIMainMenu/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="UIMainMenu/VBoxContainer/ResetSaveButton" to="." method="_on_reset_save_button_pressed"]
+[connection signal="pressed" from="UIMainMenu/ResetPanel/MarginContainer/VBoxContainer2/HBoxContainer/Yes" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="UIMainMenu/ResetPanel/MarginContainer/VBoxContainer2/HBoxContainer/No" to="." method="_on_no_pressed"]
+[connection signal="pressed" from="AcivateAdmin" to="." method="_on_acivate_admin_pressed"]

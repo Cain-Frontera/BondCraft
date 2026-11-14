@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://c0c15qd34k0ee"]
+
+[ext_resource type="Script" uid="uid://cp5vkkic45hlx" path="res://SCRIPT/Atoms_scripts/hydrogen.gd" id="1_iwu17"]
+[ext_resource type="Texture2D" uid="uid://c4dxtw30m7sgr" path="res://ASSETS/Atoms/Carbon.png" id="2_iwu17"]
+[ext_resource type="Script" uid="uid://bdbxt7axpm58s" path="res://SCRIPT/Component/Drag_Component.gd" id="3_yhb1f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xw7wt"]
+size = Vector2(40, 40)
+
+[node name="Carbon" type="Node2D" unique_id=551722501]
+script = ExtResource("1_iwu17")
+atom_name = "Carbon"
+atom_symbol = "C"
+atomic_number = 6
+max_valence_electrons = 4
+max_bond_count = 4
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1047765190]
+amount = 50
+emission_shape = 1
+emission_sphere_radius = 32.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 10.0
+angular_velocity_max = 12.15
+color = Color(0, 1, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=866316774]
+texture = ExtResource("2_iwu17")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1769116561]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1050023563]
+shape = SubResource("RectangleShape2D_xw7wt")
+
+[node name="DragComponent" type="Node2D" parent="." unique_id=440136651 node_paths=PackedStringArray("area", "target")]
+script = ExtResource("3_yhb1f")
+area = NodePath("../Area2D")
+target = NodePath("..")
+metadata/_custom_type_script = "uid://bdbxt7axpm58s"
+
+[node name="AttachPoints" type="Node2D" parent="." unique_id=201043256]
+
+[node name="Slot_0" type="Node2D" parent="AttachPoints" unique_id=115910227]
+position = Vector2(-40, 0)
+
+[node name="Slot_1" type="Node2D" parent="AttachPoints" unique_id=1538580792]
+position = Vector2(-32, -32)
+
+[node name="Slot_2" type="Node2D" parent="AttachPoints" unique_id=2140450860]
+position = Vector2(0, -40)
+
+[node name="Slot_3" type="Node2D" parent="AttachPoints" unique_id=1459237142]
+position = Vector2(32, -32)
+
+[node name="Slot_4" type="Node2D" parent="AttachPoints" unique_id=2042036374]
+position = Vector2(40, 0)
+
+[node name="Slot_5" type="Node2D" parent="AttachPoints" unique_id=816980657]
+position = Vector2(32, 32)
+
+[node name="Slot_6" type="Node2D" parent="AttachPoints" unique_id=325039978]
+position = Vector2(0, 40)
+
+[node name="Slot_7" type="Node2D" parent="AttachPoints" unique_id=1647362351]
+position = Vector2(-32, 32)

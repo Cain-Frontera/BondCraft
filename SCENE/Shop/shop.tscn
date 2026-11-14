@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://c5gdvafkfp42g"]
+
+[ext_resource type="Script" uid="uid://cm11faqtbbyn7" path="res://SCRIPT/Shop/shop.gd" id="1_7stwu"]
+[ext_resource type="Texture2D" uid="uid://qecy20wh28t8" path="res://ASSETS/Furniture/table.png" id="1_uj66c"]
+[ext_resource type="PackedScene" uid="uid://cimlrld55b05h" path="res://SCENE/Costumer/platy.tscn" id="2_d7wkq"]
+[ext_resource type="Theme" uid="uid://dmtgf71fbxxms" path="res://Theme/Base.tres" id="2_q0g7s"]
+[ext_resource type="PackedScene" uid="uid://c8ohg5so15yrh" path="res://SCENE/Costumer/ninja.tscn" id="3_d7wkq"]
+[ext_resource type="Texture2D" uid="uid://bi7k5ulxrf888" path="res://ASSETS/misc/Bg.png" id="4_0w1ky"]
+[ext_resource type="Texture2D" uid="uid://bxrssi1p2lym2" path="res://ASSETS/Furniture/Tent.png" id="5_46cri"]
+[ext_resource type="Texture2D" uid="uid://cv08pc2gxxusu" path="res://ASSETS/Furniture/StockSign.png" id="7_trhay"]
+[ext_resource type="PackedScene" uid="uid://cpj5gfbxbf3pm" path="res://SCENE/UI/UI_main.tscn" id="8_bbbl1"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bbbl1"]
+texture = ExtResource("7_trhay")
+region_rect = Rect2(1, 6, 92, 96)
+
+[node name="Shop" type="Node2D" unique_id=1835518630]
+script = ExtResource("1_7stwu")
+customer_scenes = Array[PackedScene]([ExtResource("2_d7wkq"), ExtResource("3_d7wkq")])
+customer_weights = Array[int]([50, 50])
+
+[node name="CostumerSpawnPoint" type="Marker2D" parent="." unique_id=209111450]
+position = Vector2(-136, 215)
+
+[node name="CostumerEndPoint" type="Marker2D" parent="." unique_id=2016394644]
+position = Vector2(752, 208)
+
+[node name="CostumerPoint" type="Marker2D" parent="." unique_id=246469674]
+position = Vector2(320, 224)
+
+[node name="FurnitureUI" type="Node2D" parent="." unique_id=1405680393]
+z_index = 2
+
+[node name="Background" type="Sprite2D" parent="FurnitureUI" unique_id=726444777]
+z_index = -20
+position = Vector2(320, 184)
+texture = ExtResource("4_0w1ky")
+metadata/_edit_lock_ = true
+
+[node name="Shelf" type="Sprite2D" parent="FurnitureUI" unique_id=570623129]
+self_modulate = Color(1.4758431, 1.4758431, 0, 1)
+position = Vector2(320, 184)
+texture = ExtResource("1_uj66c")
+metadata/_edit_lock_ = true
+
+[node name="Tent" type="Sprite2D" parent="FurnitureUI" unique_id=1267900200]
+self_modulate = Color(1.2570534, 1.2570534, 1.2570534, 1)
+position = Vector2(320, 180)
+texture = ExtResource("5_46cri")
+metadata/_edit_lock_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=3027765]
+
+[node name="RequestPanel" type="Panel" parent="CanvasLayer" unique_id=1804739230]
+offset_left = 128.0
+offset_top = 152.0
+offset_right = 232.0
+offset_bottom = 264.0
+theme = ExtResource("2_q0g7s")
+metadata/_edit_lock_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/RequestPanel" unique_id=1795912592]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 104.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/RequestPanel/ScrollContainer" unique_id=189356606]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="CanvasLayer/RequestPanel/ScrollContainer/VBoxContainer" unique_id=826599110]
+custom_minimum_size = Vector2(88, 0)
+layout_mode = 2
+theme = ExtResource("2_q0g7s")
+text = "Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RequestLabel" type="Label" parent="CanvasLayer/RequestPanel/ScrollContainer/VBoxContainer" unique_id=604644222]
+layout_mode = 2
+text = "Request"
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/RequestPanel/ScrollContainer/VBoxContainer" unique_id=1438673169]
+layout_mode = 2
+
+[node name="StockPanel" type="Panel" parent="CanvasLayer" unique_id=2051595179]
+offset_left = 384.0
+offset_top = 144.0
+offset_right = 528.0
+offset_bottom = 248.0
+theme = ExtResource("2_q0g7s")
+theme_override_styles/panel = SubResource("StyleBoxTexture_bbbl1")
+metadata/_edit_lock_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/StockPanel" unique_id=2025315878]
+custom_minimum_size = Vector2(128, 72)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 136.0
+offset_bottom = 80.0
+
+[node name="Label" type="Label" parent="CanvasLayer/StockPanel/ScrollContainer" unique_id=1480172390]
+custom_minimum_size = Vector2(128, 72)
+layout_mode = 2
+
+[node name="CloseShopButton" type="Button" parent="CanvasLayer" unique_id=1476281901]
+offset_left = 24.0
+offset_top = 320.0
+offset_right = 104.0
+offset_bottom = 345.0
+theme = ExtResource("2_q0g7s")
+text = "Close Shop"
+
+[node name="UI" parent="." unique_id=1058538522 instance=ExtResource("8_bbbl1")]
+
+[connection signal="pressed" from="CanvasLayer/CloseShopButton" to="." method="_on_close_shop_button_pressed"]

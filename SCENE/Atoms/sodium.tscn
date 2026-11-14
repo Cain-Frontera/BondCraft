@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://betolwshfgeac"]
+
+[ext_resource type="Script" uid="uid://cp5vkkic45hlx" path="res://SCRIPT/Atoms_scripts/hydrogen.gd" id="1_80g12"]
+[ext_resource type="Texture2D" uid="uid://bjaa7rbxpd66u" path="res://ASSETS/Atoms/Sodium.png" id="2_80g12"]
+[ext_resource type="Script" uid="uid://bdbxt7axpm58s" path="res://SCRIPT/Component/Drag_Component.gd" id="3_2tq3u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xw7wt"]
+size = Vector2(40, 40)
+
+[node name="Sodium" type="Node2D" unique_id=551722501]
+script = ExtResource("1_80g12")
+buy_price = 15
+atom_name = "Sodium"
+atom_symbol = "Na"
+atomic_number = 11
+max_valence_electrons = 1
+max_bond_count = 1
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=615309941]
+amount = 50
+emission_shape = 1
+emission_sphere_radius = 32.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 10.0
+angular_velocity_max = 12.15
+color = Color(6.4307427, 6.4307427, 6.4307427, 1)
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=866316774]
+texture = ExtResource("2_80g12")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1769116561]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1050023563]
+shape = SubResource("RectangleShape2D_xw7wt")
+
+[node name="DragComponent" type="Node2D" parent="." unique_id=440136651 node_paths=PackedStringArray("area", "target")]
+script = ExtResource("3_2tq3u")
+area = NodePath("../Area2D")
+target = NodePath("..")
+metadata/_custom_type_script = "uid://bdbxt7axpm58s"
+
+[node name="AttachPoints" type="Node2D" parent="." unique_id=1763131286]
+
+[node name="Slot_0" type="Node2D" parent="AttachPoints" unique_id=969482095]
+position = Vector2(-40, 0)
+
+[node name="Slot_1" type="Node2D" parent="AttachPoints" unique_id=1014994314]
+position = Vector2(-32, -32)
+
+[node name="Slot_2" type="Node2D" parent="AttachPoints" unique_id=1875097839]
+position = Vector2(0, -40)
+
+[node name="Slot_3" type="Node2D" parent="AttachPoints" unique_id=1453675174]
+position = Vector2(32, -32)
+
+[node name="Slot_4" type="Node2D" parent="AttachPoints" unique_id=1763245148]
+position = Vector2(40, 0)
+
+[node name="Slot_5" type="Node2D" parent="AttachPoints" unique_id=1998794025]
+position = Vector2(32, 32)
+
+[node name="Slot_6" type="Node2D" parent="AttachPoints" unique_id=406689409]
+position = Vector2(0, 40)
+
+[node name="Slot_7" type="Node2D" parent="AttachPoints" unique_id=432083503]
+position = Vector2(-32, 32)

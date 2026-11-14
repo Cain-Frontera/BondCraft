@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://beh04m4nylxxl"]
+
+[ext_resource type="Texture2D" uid="uid://cjglqx011vv2a" path="res://ASSETS/Sprout Lands - UI Pack - Basic pack/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Sprite sheet for Basic Pack.png" id="1_asocy"]
+[ext_resource type="Theme" uid="uid://dmtgf71fbxxms" path="res://Theme/Base.tres" id="1_spowo"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dab4i"]
+texture = ExtResource("1_asocy")
+region_rect = Rect2(277, 2, 7, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_spowo"]
+texture = ExtResource("1_asocy")
+region_rect = Rect2(261, 2, 7, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s3qqy"]
+texture = ExtResource("1_asocy")
+region_rect = Rect2(261, 2, 7, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fedn4"]
+texture = ExtResource("1_asocy")
+region_rect = Rect2(293, 2, 7, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0cwmu"]
+texture = ExtResource("1_asocy")
+region_rect = Rect2(245, 2, 7, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pcg1n"]
+texture = ExtResource("1_asocy")
+region_rect = Rect2(261, 2, 7, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l8cqf"]
+texture = ExtResource("1_asocy")
+region_rect = Rect2(355, 178, 170, 60)
+
+[node name="TutorialUI" type="CanvasLayer" unique_id=1653616325]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1208533526]
+
+[node name="ArrowSprite" type="Sprite2D" parent="." unique_id=1991168277]
+
+[node name="NextButton" type="Button" parent="." unique_id=1514402326]
+offset_left = 552.0
+offset_top = 152.0
+offset_right = 567.0
+offset_bottom = 172.0
+scale = Vector2(3, 3)
+theme = ExtResource("1_spowo")
+theme_override_styles/normal = SubResource("StyleBoxTexture_dab4i")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_spowo")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_s3qqy")
+theme_override_styles/hover = SubResource("StyleBoxTexture_fedn4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_0cwmu")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pcg1n")
+
+[node name="DialoguePanel" type="Panel" parent="." unique_id=217847619]
+offset_left = 128.0
+offset_top = 216.0
+offset_right = 512.0
+offset_bottom = 344.0
+theme = ExtResource("1_spowo")
+theme_override_styles/panel = SubResource("StyleBoxTexture_l8cqf")

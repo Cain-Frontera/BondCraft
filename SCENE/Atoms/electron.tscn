@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://txsl0aoqllxt"]
+
+[ext_resource type="Script" uid="uid://bdbxt7axpm58s" path="res://SCRIPT/Component/Drag_Component.gd" id="1_a2fv2"]
+[ext_resource type="Script" uid="uid://cqwnltc0eepms" path="res://SCRIPT/Class/Electron_Class.gd" id="1_liyhx"]
+[ext_resource type="Texture2D" uid="uid://dnpsnwb5v5jq3" path="res://ASSETS/Atoms/Electron.png" id="2_oi7kn"]
+[ext_resource type="Script" uid="uid://djq8ec8xy8cu6" path="res://SCRIPT/Component/Electron_area_2d.gd" id="3_oi7kn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oi7kn"]
+radius = 12.0415945
+
+[node name="Electron" type="Node2D" unique_id=1644380343]
+script = ExtResource("1_liyhx")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=266426084]
+amount = 50
+emission_shape = 1
+emission_sphere_radius = 16.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 10.0
+angular_velocity_max = 12.15
+color = Color(1, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2122518197]
+texture = ExtResource("2_oi7kn")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=825539499]
+script = ExtResource("3_oi7kn")
+metadata/_custom_type_script = "uid://djq8ec8xy8cu6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=435165153]
+shape = SubResource("CircleShape2D_oi7kn")
+
+[node name="DragComponent" type="Node2D" parent="." unique_id=1931729257 node_paths=PackedStringArray("area", "target")]
+script = ExtResource("1_a2fv2")
+area = NodePath("../Area2D")
+target = NodePath("..")
+metadata/_custom_type_script = "uid://bdbxt7axpm58s"
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

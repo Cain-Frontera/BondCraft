@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cimlrld55b05h"]
+
+[ext_resource type="Script" uid="uid://dopjrb4vsbm6w" path="res://SCRIPT/Class/Costumer_class.gd" id="1_4yaf4"]
+[ext_resource type="Texture2D" uid="uid://rksot2nk5r2b" path="res://ASSETS/Costumer/Platy_c1.png" id="2_0drg2"]
+
+[node name="Platy" type="Node2D" unique_id=300625407]
+script = ExtResource("1_4yaf4")
+rarity = 2
+customer_name = "Platy"
+metadata/_custom_type_script = "uid://dopjrb4vsbm6w"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=20939173]
+scale = Vector2(2, 2)
+texture = ExtResource("2_0drg2")

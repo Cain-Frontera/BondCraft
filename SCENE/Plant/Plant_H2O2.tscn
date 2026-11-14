@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://v6e3kr76koqh"]
+
+[ext_resource type="Script" uid="uid://baxa3rlb8lxa5" path="res://SCRIPT/Class/Plant_class.gd" id="1_mgx7e"]
+[ext_resource type="Texture2D" uid="uid://c85p5lq8pmo1m" path="res://ASSETS/Plants/Plant_H2O2.png" id="2_5fx0a"]
+
+[sub_resource type="Curve" id="Curve_k3cyh"]
+_data = [Vector2(0.34339464, 0.083646655), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Plant_H2O2" type="Node2D" unique_id=638008134 node_paths=PackedStringArray("particles", "sprite", "timer")]
+script = ExtResource("1_mgx7e")
+particles = NodePath("CPUParticles2D")
+plant_name = "H2O2 Plant"
+compound_formula = "H2O2"
+growth_time = 7.0
+sell_price = 30
+sprite = NodePath("Sprite2D")
+timer = NodePath("GrowthTimer")
+metadata/_custom_type_script = "uid://baxa3rlb8lxa5"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=207452339]
+position = Vector2(0, -8)
+amount = 20
+emission_shape = 1
+emission_sphere_radius = 6.55
+spread = 180.0
+gravity = Vector2(0.065, 0)
+initial_velocity_min = 7.16
+initial_velocity_max = 7.16
+scale_amount_curve = SubResource("Curve_k3cyh")
+color = Color(0.83611906, 0.5180136, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=352551529]
+position = Vector2(0, -24)
+texture = ExtResource("2_5fx0a")
+
+[node name="GrowthTimer" type="Timer" parent="." unique_id=928530117]
+one_shot = true

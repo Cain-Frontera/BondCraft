@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://3bpiv4uyf2ww"]
+
+[ext_resource type="Script" uid="uid://cxprdssyb4l1y" path="res://SCRIPT/Class/Pot_class.gd" id="1_aayla"]
+[ext_resource type="Texture2D" uid="uid://jtp3rs7x8qc3" path="res://ASSETS/Pots/Pot_1x1.png" id="2_rk8f2"]
+[ext_resource type="Script" uid="uid://bm6nqbcmcpjvm" path="res://SCRIPT/Component/Pot_Grow_Area.gd" id="4_aayla"]
+[ext_resource type="Script" uid="uid://bdbxt7axpm58s" path="res://SCRIPT/Component/Drag_Component.gd" id="4_rk8f2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rk8f2"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cgxk1"]
+
+[node name="Pot" type="Node2D" unique_id=1230774670 node_paths=PackedStringArray("drag_component")]
+script = ExtResource("1_aayla")
+drag_component = NodePath("")
+metadata/_custom_type_script = "uid://cxprdssyb4l1y"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1289634583]
+texture = ExtResource("2_rk8f2")
+
+[node name="PotGrowArea" type="Area2D" parent="." unique_id=329481703]
+script = ExtResource("4_aayla")
+metadata/_custom_type_script = "uid://bm6nqbcmcpjvm"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PotGrowArea" unique_id=481290733]
+shape = SubResource("RectangleShape2D_rk8f2")
+
+[node name="DragComponent" type="Node2D" parent="." unique_id=90543363 node_paths=PackedStringArray("area", "target")]
+script = ExtResource("4_rk8f2")
+area = NodePath("../Area2D")
+target = NodePath("..")
+metadata/_custom_type_script = "uid://bdbxt7axpm58s"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2047873357]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1603615222]
+shape = SubResource("RectangleShape2D_cgxk1")

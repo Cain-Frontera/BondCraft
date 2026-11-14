@@ -1,0 +1,287 @@
+[gd_scene format=3 uid="uid://cijyppn6l6j5a"]
+
+[ext_resource type="Texture2D" uid="uid://cjglqx011vv2a" path="res://ASSETS/Sprout Lands - UI Pack - Basic pack/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Sprite sheet for Basic Pack.png" id="1_hjopc"]
+[ext_resource type="Script" uid="uid://cvqg75jf82ya8" path="res://SCRIPT/Managers/WorkspaceManager.gd" id="1_ofnin"]
+[ext_resource type="Script" uid="uid://dy6173855hn2b" path="res://SCRIPT/Misc/chemistry_workspace.gd" id="1_rofva"]
+[ext_resource type="Theme" uid="uid://dmtgf71fbxxms" path="res://Theme/Base.tres" id="4_gpj65"]
+[ext_resource type="Script" uid="uid://dh0ih64b5vosd" path="res://SCRIPT/UI/spawn_electron_button.gd" id="4_kxd7e"]
+[ext_resource type="PackedScene" uid="uid://txsl0aoqllxt" path="res://SCENE/Atoms/electron.tscn" id="5_kdala"]
+[ext_resource type="Script" uid="uid://cu617jspiagxl" path="res://SCRIPT/Misc/Validatebtn.gd" id="6_kdala"]
+[ext_resource type="Script" uid="uid://ckvm40yt6dvis" path="res://SCRIPT/UI/spawn_atom_button.gd" id="6_yjtak"]
+[ext_resource type="PackedScene" uid="uid://kiyd21wqo2rn" path="res://SCENE/Ui_scene/atom_picker.tscn" id="7_gpj65"]
+[ext_resource type="PackedScene" uid="uid://b0tcpdovjlg1h" path="res://SCENE/Ui_scene/trash_area.tscn" id="8_gpj65"]
+[ext_resource type="Texture2D" uid="uid://dsrde06nfpbnd" path="res://ASSETS/Sprout Lands - UI Pack - Basic pack/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Setting menu.png" id="9_d16gx"]
+[ext_resource type="PackedScene" uid="uid://cpj5gfbxbf3pm" path="res://SCENE/UI/UI_main.tscn" id="11_oqoww"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ar3g"]
+atlas = ExtResource("1_hjopc")
+region = Rect2(200, 104, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpj65"]
+atlas = ExtResource("1_hjopc")
+region = Rect2(402, 73, 28, 14)
+
+[node name="ChemistryWorkspace" type="Node2D" unique_id=387642910]
+script = ExtResource("1_rofva")
+
+[node name="WorkspaceManager" type="Node" parent="." unique_id=1467403620 node_paths=PackedStringArray("atom_layer")]
+script = ExtResource("1_ofnin")
+atom_layer = NodePath("../AtomLayer")
+metadata/_custom_type_script = "uid://cvqg75jf82ya8"
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=751200876]
+layer = -1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Background" unique_id=1645292556]
+custom_minimum_size = Vector2(640, 360)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_2ar3g")
+region_rect = Rect2(1, 1, 30, 30)
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 7
+metadata/_edit_lock_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Background/NinePatchRect" unique_id=1376095727]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 8.0
+offset_right = 528.0
+offset_bottom = 352.0
+texture = ExtResource("1_hjopc")
+region_rect = Rect2(153, 57, 30, 30)
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 7
+metadata/_edit_lock_ = true
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="Background/NinePatchRect" unique_id=573892390]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 200.0
+offset_right = 152.0
+offset_bottom = 352.0
+texture = ExtResource("1_hjopc")
+region_rect = Rect2(153, 57, 30, 30)
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 7
+metadata/_edit_lock_ = true
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="Background/NinePatchRect" unique_id=1294650079]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 144.0
+offset_right = 152.0
+offset_bottom = 200.0
+texture = ExtResource("1_hjopc")
+region_rect = Rect2(153, 57, 30, 30)
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 7
+metadata/_edit_lock_ = true
+
+[node name="NinePatchRect4" type="NinePatchRect" parent="Background/NinePatchRect" unique_id=1521954411]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 152.0
+offset_bottom = 144.0
+texture = ExtResource("1_hjopc")
+region_rect = Rect2(153, 57, 30, 30)
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 7
+metadata/_edit_lock_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Background/NinePatchRect/NinePatchRect4" unique_id=1055456813]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 8.0
+offset_right = 112.0
+offset_bottom = 40.0
+texture = ExtResource("1_hjopc")
+region_rect = Rect2(153, 9, 30, 30)
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 7
+metadata/_edit_lock_ = true
+
+[node name="Label2" type="Label" parent="Background/NinePatchRect/NinePatchRect4/NinePatchRect" unique_id=611806210]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.046875
+anchor_top = 0.05138886
+anchor_right = 0.046875
+anchor_bottom = 0.05138886
+offset_left = 8.0
+offset_right = 66.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -2
+theme_override_font_sizes/font_size = 24
+text = "Trash"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="NinePatchRect5" type="NinePatchRect" parent="Background/NinePatchRect" unique_id=627972891]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 8.0
+offset_right = 629.0
+offset_bottom = 59.0
+texture = ExtResource("1_hjopc")
+region_rect = Rect2(153, 9, 30, 30)
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 7
+
+[node name="Label2" type="Label" parent="Background/NinePatchRect/NinePatchRect5" unique_id=2118740034]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.00990099
+anchor_top = 0.051388863
+anchor_right = 0.27722773
+anchor_bottom = 0.39215678
+offset_left = 8.0
+offset_right = 66.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -2
+theme_override_font_sizes/font_size = 24
+text = "Spawn
+Area"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="NinePatchRect6" type="NinePatchRect" parent="Background/NinePatchRect" unique_id=2008645633]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 64.0
+offset_right = 632.0
+offset_bottom = 160.0
+texture = ExtResource("1_hjopc")
+region_rect = Rect2(153, 57, 30, 30)
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 7
+
+[node name="Ui" type="CanvasLayer" parent="." unique_id=843113528]
+
+[node name="ModeChangebtn" type="TouchScreenButton" parent="Ui" unique_id=50925302]
+position = Vector2(18, 153)
+scale = Vector2(4.4285707, 2.6428568)
+texture_normal = SubResource("AtlasTexture_gpj65")
+action = "Change_mode"
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="Ui/ModeChangebtn" unique_id=149524975]
+offset_left = 4.51613
+offset_top = 1.8918922
+offset_right = 54.51613
+offset_bottom = 29.891891
+scale = Vector2(0.4, 0.4)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -2
+theme_override_font_sizes/font_size = 16
+text = "Bonding"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Buttons" type="Node2D" parent="Ui" unique_id=536864088]
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Ui/Buttons" unique_id=886680159]
+offset_left = 16.0
+offset_top = 208.0
+offset_right = 144.0
+offset_bottom = 344.0
+texture = ExtResource("9_d16gx")
+region_rect = Rect2(139, 12, 106, 122)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Ui/Buttons/NinePatchRect" unique_id=1391338356]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 138.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Ui/Buttons/NinePatchRect/MarginContainer" unique_id=500363338]
+layout_mode = 2
+
+[node name="SpawnAtomButton" type="Button" parent="Ui/Buttons/NinePatchRect/MarginContainer/VBoxContainer" unique_id=1476646312 node_paths=PackedStringArray("atom_picker", "spawn_point")]
+layout_mode = 2
+theme = ExtResource("4_gpj65")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Spawn
+Atom"
+script = ExtResource("6_yjtak")
+atom_picker = NodePath("../../../../../AtomPicker")
+spawn_point = NodePath("../../../../../../AtomLayer/AtomSpawn")
+
+[node name="SpawnElectronButton" type="Button" parent="Ui/Buttons/NinePatchRect/MarginContainer/VBoxContainer" unique_id=1195384737 node_paths=PackedStringArray("electron_layer", "spawn_point")]
+layout_mode = 2
+theme = ExtResource("4_gpj65")
+text = "Spawn
+Electron"
+script = ExtResource("4_kxd7e")
+electron_scene = ExtResource("5_kdala")
+electron_layer = NodePath("../../../../../../ElectronLayer")
+spawn_point = NodePath("../../../../../../ElectronLayer/ElectronSpawn")
+
+[node name="ValidateButton" type="Button" parent="Ui/Buttons/NinePatchRect/MarginContainer/VBoxContainer" unique_id=853610205]
+layout_mode = 2
+theme = ExtResource("4_gpj65")
+text = "Check
+Compound"
+script = ExtResource("6_kdala")
+
+[node name="AtomPicker" parent="Ui" unique_id=241287454 instance=ExtResource("7_gpj65")]
+visible = false
+offset_left = 16.0
+offset_top = 208.0
+offset_right = -496.0
+offset_bottom = -24.0
+
+[node name="AtomLayer" type="Node2D" parent="." unique_id=569609052]
+position = Vector2(580, 109)
+
+[node name="AtomSpawn" type="Marker2D" parent="AtomLayer" unique_id=411835817]
+
+[node name="ElectronLayer" type="Node2D" parent="." unique_id=1118639580]
+position = Vector2(580, 109)
+
+[node name="ElectronSpawn" type="Marker2D" parent="ElectronLayer" unique_id=1491940097]
+
+[node name="BondLayer" type="Node2D" parent="." unique_id=642436283]
+position = Vector2(320, 180)
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=196261334]
+position = Vector2(320, 180)
+
+[node name="Debug" type="Node" parent="." unique_id=1837412505]
+
+[node name="TrashArea" parent="." unique_id=1340962448 instance=ExtResource("8_gpj65")]
+position = Vector2(80, 104)
+
+[node name="UI" parent="." unique_id=1058538522 instance=ExtResource("11_oqoww")]

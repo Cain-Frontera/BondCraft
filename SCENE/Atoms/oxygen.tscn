@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://dfaq1d10gjk5h"]
+
+[ext_resource type="Script" uid="uid://chcu21dgw30e3" path="res://SCRIPT/Atoms_scripts/oxygen.gd" id="1_quoiv"]
+[ext_resource type="Texture2D" uid="uid://e3gmvhtpta6c" path="res://ASSETS/Atoms/Oxygen.png" id="2_quoiv"]
+[ext_resource type="Script" uid="uid://bdbxt7axpm58s" path="res://SCRIPT/Component/Drag_Component.gd" id="2_txe17"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvcnt"]
+size = Vector2(40, 40)
+
+[node name="Oxygen" type="Node2D" unique_id=203084115]
+script = ExtResource("1_quoiv")
+atom_name = "Oxygen"
+atom_symbol = "O"
+atomic_number = 6
+max_valence_electrons = 6
+max_bond_count = 2
+metadata/_edit_horizontal_guides_ = [36.0, -36.0]
+metadata/_edit_vertical_guides_ = [36.0, -36.0]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=179108492]
+amount = 50
+emission_shape = 1
+emission_sphere_radius = 32.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 10.0
+angular_velocity_max = 12.15
+color = Color(0, 0, 6.4307423, 1)
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=491482588]
+texture = ExtResource("2_quoiv")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1649403594]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=659025376]
+shape = SubResource("RectangleShape2D_qvcnt")
+
+[node name="DragComponent" type="Node2D" parent="." unique_id=689958688 node_paths=PackedStringArray("area", "target")]
+script = ExtResource("2_txe17")
+area = NodePath("../Area2D")
+target = NodePath("..")
+metadata/_custom_type_script = "uid://bdbxt7axpm58s"
+
+[node name="AttachPoints" type="Node2D" parent="." unique_id=629181702]
+
+[node name="Slot_0" type="Node2D" parent="AttachPoints" unique_id=1623170804]
+position = Vector2(-40, 0)
+
+[node name="Slot_1" type="Node2D" parent="AttachPoints" unique_id=701268119]
+position = Vector2(-32, -32)
+
+[node name="Slot_2" type="Node2D" parent="AttachPoints" unique_id=1060805554]
+position = Vector2(0, -40)
+
+[node name="Slot_3" type="Node2D" parent="AttachPoints" unique_id=100521860]
+position = Vector2(32, -32)
+
+[node name="Slot_4" type="Node2D" parent="AttachPoints" unique_id=1896184257]
+position = Vector2(40, 0)
+
+[node name="Slot_5" type="Node2D" parent="AttachPoints" unique_id=775855462]
+position = Vector2(32, 32)
+
+[node name="Slot_6" type="Node2D" parent="AttachPoints" unique_id=1776500706]
+position = Vector2(0, 40)
+
+[node name="Slot_7" type="Node2D" parent="AttachPoints" unique_id=1576320149]
+position = Vector2(-32, 32)

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c8ohg5so15yrh"]
+
+[ext_resource type="Script" uid="uid://dopjrb4vsbm6w" path="res://SCRIPT/Class/Costumer_class.gd" id="1_gjkbp"]
+[ext_resource type="Texture2D" uid="uid://hx8vhkctrrbs" path="res://ASSETS/Costumer/ninja_c2.png" id="2_gjkbp"]
+
+[node name="Ninja" type="Node2D" unique_id=300625407]
+script = ExtResource("1_gjkbp")
+customer_name = "Ninja"
+wait_time = 15.0
+metadata/_custom_type_script = "uid://dopjrb4vsbm6w"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=20939173]
+scale = Vector2(3, 3)
+texture = ExtResource("2_gjkbp")

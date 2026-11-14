@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bcxpp6u3rbi6t"]
+
+[ext_resource type="Texture2D" uid="uid://cjglqx011vv2a" path="res://ASSETS/Sprout Lands - UI Pack - Basic pack/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Sprite sheet for Basic Pack.png" id="1_3lurq"]
+[ext_resource type="Script" uid="uid://c2xhnpu8mmyf0" path="res://SCRIPT/testing.gd" id="1_g2vr6"]
+[ext_resource type="Script" uid="uid://dlrqbsa5a2gd0" path="res://SCRIPT/Component/growable_area_component.gd" id="4_jsah3"]
+[ext_resource type="PackedScene" uid="uid://hbej1f2jdpy6" path="res://SCENE/Ui_scene/Plant_Picker.tscn" id="5_3lurq"]
+[ext_resource type="Texture2D" uid="uid://c6ejhoewlcqcs" path="res://icon.svg" id="5_yw8ik"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yw8ik"]
+size = Vector2(73, 75)
+
+[node name="Testing" type="Node" unique_id=614910525]
+script = ExtResource("1_g2vr6")
+
+[node name="GrowableArea" type="Area2D" parent="." unique_id=376989515 node_paths=PackedStringArray("plant_picker")]
+position = Vector2(320, 173)
+script = ExtResource("4_jsah3")
+plant_picker = NodePath("../CanvasLayer/PlantPicker")
+metadata/_custom_type_script = "uid://dlrqbsa5a2gd0"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrowableArea" unique_id=204667493]
+shape = SubResource("RectangleShape2D_yw8ik")
+
+[node name="GrowableArea2" type="Area2D" parent="." unique_id=1531472850 node_paths=PackedStringArray("plant_picker")]
+position = Vector2(192, 174)
+script = ExtResource("4_jsah3")
+plant_picker = NodePath("../CanvasLayer/PlantPicker")
+metadata/_custom_type_script = "uid://dlrqbsa5a2gd0"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrowableArea2" unique_id=1054464040]
+shape = SubResource("RectangleShape2D_yw8ik")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1960878166]
+visible = false
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer" unique_id=1027930465]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+texture = ExtResource("1_3lurq")
+region_rect = Rect2(153, 105, 30, 30)
+patch_margin_left = 8
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 7
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="." unique_id=310442057]
+position = Vector2(548, 47)
+scale = Vector2(0.4609375, 0.6328125)
+texture_normal = ExtResource("5_yw8ik")
+texture_pressed = ExtResource("5_yw8ik")
+action = "Change_mode"
+
+[node name="TouchScreenButton2" type="TouchScreenButton" parent="." unique_id=934356184]
+modulate = Color(1, 0, 1, 1)
+position = Vector2(552, 136)
+scale = Vector2(0.4609375, 0.6328125)
+texture_normal = ExtResource("5_yw8ik")
+texture_pressed = ExtResource("5_yw8ik")
+action = "ui_accept"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=538938226]
+
+[node name="PlantPicker" parent="CanvasLayer" unique_id=241287454 instance=ExtResource("5_3lurq")]
+offset_left = 262.0
+offset_top = 112.0
+offset_right = -250.0
+offset_bottom = -120.0

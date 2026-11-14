@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://hbej1f2jdpy6"]
+
+[ext_resource type="Script" uid="uid://deodt0e3fdh4e" path="res://SCRIPT/Misc/PlantPicker.gd" id="1_wl1pb"]
+[ext_resource type="PackedScene" uid="uid://bkdhwyyxmqrwe" path="res://SCENE/Plant/Plant_H2O.tscn" id="2_y3jro"]
+[ext_resource type="PackedScene" uid="uid://vuj67mt86bvf" path="res://SCENE/Plant/Plant_CO2.tscn" id="3_wjs82"]
+[ext_resource type="PackedScene" uid="uid://cm2oxhvbt82qw" path="res://SCENE/Plant/Plant_CH4.tscn" id="4_clwom"]
+[ext_resource type="Theme" uid="uid://dmtgf71fbxxms" path="res://Theme/Base.tres" id="5_wjs82"]
+[ext_resource type="PackedScene" uid="uid://v6e3kr76koqh" path="res://SCENE/Plant/Plant_H2O2.tscn" id="5_wlhy1"]
+[ext_resource type="PackedScene" uid="uid://bqpm444k7sx6g" path="res://SCENE/Plant/Plant_H2.tscn" id="6_bkqjl"]
+[ext_resource type="PackedScene" uid="uid://cwi0rr0su4mp0" path="res://SCENE/Plant/Plant_NaH.tscn" id="7_0ovtr"]
+[ext_resource type="PackedScene" uid="uid://cq8xrfbvumnca" path="res://SCENE/Plant/Plant_NH3.tscn" id="8_8nk5y"]
+[ext_resource type="PackedScene" uid="uid://dd5aoa7bs0gst" path="res://SCENE/Plant/Plant_CH3OH.tscn" id="9_ighg7"]
+[ext_resource type="PackedScene" uid="uid://dq61vcxntru3a" path="res://SCENE/Plant/Plant_CH2O.tscn" id="10_12l0k"]
+[ext_resource type="PackedScene" uid="uid://bi5sa0bmpd1ye" path="res://SCENE/Plant/Plant_C3H8.tscn" id="11_d173f"]
+[ext_resource type="PackedScene" uid="uid://be7bgie6xuef2" path="res://SCENE/Plant/Plant_C2H5OH.tscn" id="12_m8ux4"]
+[ext_resource type="PackedScene" uid="uid://deraymak0scyt" path="res://SCENE/Plant/Plant_C2H6.tscn" id="13_5h3ne"]
+
+[node name="PlantPicker" type="Control" unique_id=241287454]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -512.0
+offset_bottom = -232.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wl1pb")
+h2o_scene = ExtResource("2_y3jro")
+co2_scene = ExtResource("3_wjs82")
+ch4_scene = ExtResource("4_clwom")
+h2o2_scene = ExtResource("5_wlhy1")
+h2_scene = ExtResource("6_bkqjl")
+nah_scene = ExtResource("7_0ovtr")
+nh3_scene = ExtResource("8_8nk5y")
+ch3oh_scene = ExtResource("9_ighg7")
+ch2o_scene = ExtResource("10_12l0k")
+c3h8_scene = ExtResource("11_d173f")
+c2h5oh_scene = ExtResource("12_m8ux4")
+c2h6_scene = ExtResource("13_5h3ne")
+
+[node name="Panel" type="Panel" parent="." unique_id=1941905109]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 136.0
+theme = ExtResource("5_wjs82")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1347587502]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 136.0
+theme_override_constants/margin_left = 11
+theme_override_constants/margin_top = 11
+theme_override_constants/margin_right = 11
+theme_override_constants/margin_bottom = 11
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=192112975]
+layout_mode = 2
+
+[node name="Cancel" type="Button" parent="MarginContainer/VBoxContainer" unique_id=445772098]
+layout_mode = 2
+theme = ExtResource("5_wjs82")
+text = "Cancel"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=380794541]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+
+[node name="PlantContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=2122080159]
+custom_minimum_size = Vector2(106, 0)
+layout_mode = 2
+theme = ExtResource("5_wjs82")

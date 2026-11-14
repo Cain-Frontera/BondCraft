@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cwi0rr0su4mp0"]
+
+[ext_resource type="Script" uid="uid://baxa3rlb8lxa5" path="res://SCRIPT/Class/Plant_class.gd" id="1_btqqo"]
+[ext_resource type="Texture2D" uid="uid://cryvci14xi4qm" path="res://ASSETS/Plants/Plant_NaH.png" id="2_y2ovn"]
+
+[sub_resource type="Curve" id="Curve_k3cyh"]
+_data = [Vector2(0.34339464, 0.083646655), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Plant_NaH" type="Node2D" unique_id=638008134 node_paths=PackedStringArray("particles", "sprite", "timer")]
+script = ExtResource("1_btqqo")
+particles = NodePath("CPUParticles2D")
+plant_name = "NaH Plant"
+compound_formula = "NaH"
+growth_time = 8.0
+sell_price = 25
+sprite = NodePath("Sprite2D")
+timer = NodePath("GrowthTimer")
+metadata/_custom_type_script = "uid://baxa3rlb8lxa5"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=207452339]
+position = Vector2(-1, -8)
+amount = 40
+emission_shape = 1
+emission_sphere_radius = 14.3
+spread = 180.0
+gravity = Vector2(0.065, 0)
+initial_velocity_min = 7.16
+initial_velocity_max = 7.16
+scale_amount_curve = SubResource("Curve_k3cyh")
+color = Color(1.6845763e-07, 0.43021813, 0.2995002, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=352551529]
+position = Vector2(2, -47)
+scale = Vector2(2, 2)
+texture = ExtResource("2_y2ovn")
+
+[node name="GrowthTimer" type="Timer" parent="." unique_id=928530117]
+one_shot = true

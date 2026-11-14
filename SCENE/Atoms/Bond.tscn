@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://boikwaqakhba6"]
+
+[ext_resource type="Script" uid="uid://ct3pad7u7uwkb" path="res://SCRIPT/Class/Bond_class.gd" id="1_m6hcp"]
+
+[node name="Bond" type="Node2D" unique_id=852981488]
+script = ExtResource("1_m6hcp")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1594827413]

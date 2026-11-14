@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b0tcpdovjlg1h"]
+
+[ext_resource type="Script" uid="uid://c5lu575lojb42" path="res://SCRIPT/Misc/trash_area.gd" id="1_necv8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_necv8"]
+size = Vector2(128, 80)
+
+[node name="TrashArea" type="Area2D" unique_id=1340962448]
+script = ExtResource("1_necv8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=762698764]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_necv8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=959394768]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(0, -7.999999)
+scale = Vector2(1, 0.625)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1533054622]
+offset_left = -64.0
+offset_top = -48.0
+offset_right = 64.0
+offset_bottom = 32.0
+color = Color(0.39962235, 7.099286e-07, 2.1658838e-07, 1)

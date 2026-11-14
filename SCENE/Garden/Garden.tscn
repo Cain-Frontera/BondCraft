@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bmyc6phongwyf"]
+
+[ext_resource type="Script" uid="uid://prb7fjbeuc0h" path="res://SCRIPT/Garden/Garden.gd" id="1_aldhd"]
+[ext_resource type="PackedScene" uid="uid://hbej1f2jdpy6" path="res://SCENE/Ui_scene/Plant_Picker.tscn" id="2_aldhd"]
+[ext_resource type="PackedScene" uid="uid://pl5j4dnnre00" path="res://SCENE/Pots/grow_area.tscn" id="3_1jj7n"]
+[ext_resource type="PackedScene" uid="uid://cpj5gfbxbf3pm" path="res://SCENE/UI/UI_main.tscn" id="5_1jj7n"]
+[ext_resource type="Texture2D" uid="uid://dx1080fv01gtl" path="res://ASSETS/Texture_floor/floor_wood_b.png" id="6_reffu"]
+
+[node name="Garden" type="Node2D" unique_id=276369426 groups=["Garden"]]
+script = ExtResource("1_aldhd")
+grow_area_scene = ExtResource("3_1jj7n")
+grid_offset = Vector2(320, 180)
+
+[node name="UI2" type="Node" parent="." unique_id=1236126981]
+
+[node name="TextureRect" type="TextureRect" parent="UI2" unique_id=1318876005]
+z_index = -1
+custom_minimum_size = Vector2(740, 460)
+offset_left = -104.0
+offset_top = -104.0
+offset_right = 768.0
+offset_bottom = 480.0
+texture = ExtResource("6_reffu")
+stretch_mode = 1
+
+[node name="GrowAreas" type="Node2D" parent="." unique_id=273444032]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=242825036]
+
+[node name="PlantPicker" parent="UI" unique_id=241287454 instance=ExtResource("2_aldhd")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 48.0
+offset_bottom = 48.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=566886656]
+position = Vector2(296, 184)
+limit_left = -100
+limit_top = -100
+limit_right = 740
+limit_bottom = 460
+position_smoothing_enabled = true
+
+[node name="UI3" parent="." unique_id=1058538522 instance=ExtResource("5_1jj7n")]
